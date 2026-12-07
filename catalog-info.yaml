@@ -10,5 +10,5 @@
   - "code-lang:mdx"
 "spec":
   "lifecycle": "production"
-  "owner": "engineering"
+  "owner": "website"
   "type": "service"
