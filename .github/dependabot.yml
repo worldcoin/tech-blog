@@ -1,0 +1,64 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: "/"
+    schedule:
+      interval: "daily"
+    open-pull-requests-limit: 10
+    # Optional, recommended: avoid routine major-upgrade PRs.
+    # Major upgrades for security fixes are still allowed.
+    allow:
+      - dependency-name: "*"
+        update-types:
+          - version-update:semver-minor
+          - version-update:semver-patch
+    cooldown:
+      default-days: 2
+    commit-message:
+      prefix: "chore(npm)"
+    groups:
+      npm-patch:
+        patterns: ["*"]
+        update-types: ["patch"]
+      npm-minor:
+        patterns: ["*"]
+        update-types: ["minor"]
+      npm-security:
+        applies-to: security-updates
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
+
+  # Repository workflows
+  - package-ecosystem: github-actions
+    directory: "/"   # scans .github/workflows
+    schedule:
+      interval: "daily"
+    open-pull-requests-limit: 10
+    # Optional, recommended: avoid routine major-upgrade PRs for public actions.
+    # Major upgrades for security fixes are still allowed.
+    allow:
+      - dependency-name: "worldcoin/*"  # All update types for internal actions.
+      - dependency-name: "*"
+        update-types:
+          - version-update:semver-minor
+          - version-update:semver-patch
+    cooldown:
+      default-days: 3
+    commit-message:
+      prefix: "chore(github-actions)"
+    groups:
+      internal-actions:
+        patterns: ["worldcoin/*"]
+      public-actions-minor:
+        patterns: ["*"]
+        exclude-patterns: ["worldcoin/*"]
+        update-types: ["minor"]
+      public-actions-patch:
+        patterns: ["*"]
+        exclude-patterns: ["worldcoin/*"]
+        update-types: ["patch"]
+      public-actions-security:
+        applies-to: security-updates
+        patterns: ["*"]
+        exclude-patterns: ["worldcoin/*"]
+        update-types: ["minor", "patch"]
